@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Cottle;
 
@@ -52,6 +53,7 @@ internal static class Template
 
         var context = Context.CreateCascade(extraContext, Context.CreateBuiltin(new Dictionary<Value, Value>
         {
+            ["regex_escape"] = Value.FromFunction(Function.CreatePure1((_, input) => Regex.Escape(input.AsString))),
             ["replace"] = Value.FromFunction(Function.CreatePure3((_, source, from, to) =>
                 source.AsString.Replace(from.AsString, to.AsString))),
             ["trim"] = Value.FromFunction(Function.CreatePure2((_, input, remove) =>
